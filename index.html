@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>String Checker</title>
+</head>
+<body>
+    <h2>Word / Phrase Checker</h2>
+
+    <input type="text" id="inputText" placeholder="Enter a word or phrase">
+    <button onclick="checkText()">Check</button>
+
+    <p id="resultL"></p>
+    <p id="resultVowels"></p>
+    <p id="resultPalindrome"></p>
+
+    <script>
+        function checkText() {
+            const input = document.getElementById("inputText").value;
+            const text = input.toLowerCase();
+
+            // Count L letters
+            const countL = text.split('').filter(c => c === 'l').length;
+
+            // Count vowels
+            const vowels = "aeiouyåäö";
+            let vowelCount = 0;
+            for (let char of text) {
+                if (vowels.includes(char)) vowelCount++;
+            }
+
+            // Check palindrome
+            const cleaned = text.replace(/[^a-zåäö0-9]/g, "");
+            const isPalindrome = cleaned === cleaned.split("").reverse().join("");
+
+            document.getElementById("resultL").innerText = "Number of L letters: " + countL;
+            document.getElementById("resultVowels").innerText = "Number of vowels: " + vowelCount;
+            document.getElementById("resultPalindrome").innerText = "Is palindrome: " + isPalindrome;
+        }
+    </script>
+</body>
+</html>
